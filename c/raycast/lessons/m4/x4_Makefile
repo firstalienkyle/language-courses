@@ -1,0 +1,31 @@
+# x4_Makefile: YOUR first Makefile, for lesson m4_4. It builds the m4_2 counter program
+# from two .o files, the long way, so you can see every step.
+#
+# Run it from the raycast folder:   make -f lessons/m4/x4_Makefile
+# (-f picks this file instead of the big Makefile. Recipe lines start with a TAB.)
+
+CC     := clang
+CFLAGS := -std=c17 -Wall -Wextra -Wpedantic -g
+OUT    := .build/x4
+
+# The first rule is the one plain "make -f ..." builds.
+# LINK: the program needs both .o files. $^ = all the prerequisites, $@ = the target.
+$(OUT)/counter_demo: $(OUT)/m4_2_linking.o $(OUT)/x4_counter.o
+	$(CC) $^ -o $@
+
+# COMPILE m4_2_linking.c. $< = the FIRST prerequisite (the .c file).
+# The .h is listed too: if you edit x4_counter.h, this .o must be rebuilt.
+$(OUT)/m4_2_linking.o: lessons/m4/m4_2_linking.c lessons/m4/x4_counter.h | $(OUT)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# TODO(you) warm-up 1: the rule that compiles lessons/m4/x4_counter.c into
+#                      $(OUT)/x4_counter.o (same shape as the rule above).
+
+# Make the output folder if it's missing. (After | : "must exist", but its date doesn't matter.)
+$(OUT):
+	mkdir -p $@
+
+clean:
+	rm -rf $(OUT)
+
+.PHONY: clean

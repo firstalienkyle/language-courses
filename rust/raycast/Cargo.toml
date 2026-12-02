@@ -1,0 +1,156 @@
+# =====================================================================================
+#  Cargo.toml: the project file (like the C course's Makefile, but declarative)
+# =====================================================================================
+#  Ready-made: the [package] table and one [[example]] entry per lesson program.
+#  YOU add lines to this file as the course goes on. Each step's guide
+#  (lessons/rN/00_rN_guide.rs) says exactly which lines, and where:
+#    R0   build = "lessons/build.rs" (in [package])  and the [[bin]] table
+#    R5   the [lib] table, then [[test]] tables (R5-R10)
+#    R10  the [features] table
+# =====================================================================================
+
+[package]
+name = "raycast"
+version = "0.1.0"
+edition = "2024"
+# All targets are listed by hand below, because our files live in lessons/ and tests/,
+# not in cargo's default src/ folder.
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+
+# Rule: no crates. This table stays empty.
+[dependencies]
+
+# ---- Lesson programs: cargo run --example <name> ------------------------------------
+
+# R0
+[[example]]
+name = "r0_1_hello_cargo"
+path = "lessons/r0/r0_1_hello_cargo.rs"
+[[example]]
+name = "r0_2_functions_and_types"
+path = "lessons/r0/r0_2_functions_and_types.rs"
+[[example]]
+name = "r0_3_ffi_unsafe"
+path = "lessons/r0/r0_3_ffi_unsafe.rs"
+[[example]]
+name = "r0_4_drop"
+path = "lessons/r0/r0_4_drop.rs"
+
+# R1
+[[example]]
+name = "r1_1_variables"
+path = "lessons/r1/r1_1_variables.rs"
+[[example]]
+name = "r1_2_numbers_and_tuples"
+path = "lessons/r1/r1_2_numbers_and_tuples.rs"
+[[example]]
+name = "r1_3_vec_and_slices"
+path = "lessons/r1/r1_3_vec_and_slices.rs"
+
+# R2
+[[example]]
+name = "r2_1_structs_and_methods"
+path = "lessons/r2/r2_1_structs_and_methods.rs"
+[[example]]
+name = "r2_2_ownership_and_borrowing"
+path = "lessons/r2/r2_2_ownership_and_borrowing.rs"
+[[example]]
+name = "r2_3_loops_match_and_time"
+path = "lessons/r2/r2_3_loops_match_and_time.rs"
+
+# R3
+[[example]]
+name = "r3_1_enums_and_match"
+path = "lessons/r3/r3_1_enums_and_match.rs"
+[[example]]
+name = "r3_2_const_arrays_and_derive"
+path = "lessons/r3/r3_2_const_arrays_and_derive.rs"
+
+# R4
+[[example]]
+name = "r4_1_floats"
+path = "lessons/r4/r4_1_floats.rs"
+[[example]]
+name = "r4_2_traits_and_operators"
+path = "lessons/r4/r4_2_traits_and_operators.rs"
+[[example]]
+name = "r4_3_option_and_tests"
+path = "lessons/r4/r4_3_option_and_tests.rs"
+
+# R5
+[[example]]
+name = "r5_1_modules_and_visibility"
+path = "lessons/r5/r5_1_modules_and_visibility.rs"
+[[example]]
+name = "r5_2_docs_clippy_fmt"
+path = "lessons/r5/r5_2_docs_clippy_fmt.rs"
+
+# R6
+[[example]]
+name = "r6_1_strings"
+path = "lessons/r6/r6_1_strings.rs"
+[[example]]
+name = "r6_2_result_and_errors"
+path = "lessons/r6/r6_2_result_and_errors.rs"
+
+# R7
+[[example]]
+name = "r7_1_closures_and_iterators"
+path = "lessons/r7/r7_1_closures_and_iterators.rs"
+[[example]]
+name = "r7_2_iterator_trait_and_generics"
+path = "lessons/r7/r7_2_iterator_trait_and_generics.rs"
+[[example]]
+name = "r7_3_lifetimes"
+path = "lessons/r7/r7_3_lifetimes.rs"
+
+# R8
+[[example]]
+name = "r8_1_trait_objects"
+path = "lessons/r8/r8_1_trait_objects.rs"
+[[example]]
+name = "r8_2_hashmap_and_sorting"
+path = "lessons/r8/r8_2_hashmap_and_sorting.rs"
+[[example]]
+name = "r8_3_rc_and_refcell"
+path = "lessons/r8/r8_3_rc_and_refcell.rs"
+
+# R9
+[[example]]
+name = "r9_1_threads_and_scope"
+path = "lessons/r9/r9_1_threads_and_scope.rs"
+[[example]]
+name = "r9_2_send_and_sync"
+path = "lessons/r9/r9_2_send_and_sync.rs"
+[[example]]
+name = "r9_3_arc_mutex_atomics"
+path = "lessons/r9/r9_3_arc_mutex_atomics.rs"
+# This one uses YOUR library, so it can only compile from R9 on.
+# Remove the '# ' from the next three lines when the R9 guide tells you to.
+# [[example]]
+# name = "r9_4_bench_render"
+# path = "lessons/r9/r9_4_bench_render.rs"
+
+# R10
+[[example]]
+name = "r10_1_ffi_and_repr_c"
+path = "lessons/r10/r10_1_ffi_and_repr_c.rs"
+[[example]]
+name = "r10_2_objc_and_transmute"
+path = "lessons/r10/r10_2_objc_and_transmute.rs"
+[[example]]
+name = "r10_3_macro_rules"
+path = "lessons/r10/r10_3_macro_rules.rs"
+# The smoke program of the Rust window (uses YOUR library, so it can only compile from R10).
+# Remove the '# ' from the next three lines when the R10 guide tells you to (step 1).
+# [[example]]
+# name = "r10_smoke_window"
+# path = "lessons/r10/r10_smoke_window.rs"
+# This one uses YOUR library, so it can only compile from R10, TODO-8 on.
+# Remove the '# ' from the next three lines when the R10 guide tells you to.
+# [[example]]
+# name = "r10_4_asm_glimpse"
+# path = "lessons/r10/r10_4_asm_glimpse.rs"

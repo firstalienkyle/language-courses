@@ -1,0 +1,10 @@
+# keys.txt: change the game's keys without recompiling (M10).
+#
+# One binding per line:   <binding name> <KEY>
+# Names: forward back strafe_left strafe_right turn_left turn_right
+#        toggle_map overlay minimap renderer screenshot quit
+# Keys:  W A S D UP DOWN LEFT RIGHT SPACE TAB M ESCAPE F12 O N Q E
+# Lines starting with # are ignored. Remove the # in front of these two to turn with Q and E:
+#
+# turn_left Q
+# turn_right E

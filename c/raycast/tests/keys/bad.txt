@@ -1,0 +1,6 @@
+# one good line, the rest are skipped
+overlay N
+fly X
+nope Q
+forward
+quit w

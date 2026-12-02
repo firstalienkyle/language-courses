@@ -1,0 +1,5 @@
+# build output
+.build/
+target/
+*.o
+.DS_Store

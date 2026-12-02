@@ -1,0 +1,4 @@
+# Ready-made. Puts all build output in the hidden folder .build/ (like the C course),
+# instead of the usual target/ folder. You never need to open it.
+[build]
+target-dir = ".build"
